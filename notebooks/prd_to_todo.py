@@ -17,8 +17,9 @@ import re
 import json
 
 import os
-os.environ["GOOGLE_API_KEY"] = "AIzaSyCCE7JeGb5PtyPmRMLUXYfUmk_OxIOOJMo"
+from dotenv import load_dotenv, find_dotenv
 
+_ = load_dotenv(find_dotenv())
 llm = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
     temperature=0
@@ -271,7 +272,7 @@ graph.add_edge("assign_tasks", END)
 prd_to_todo_graph = graph.compile()
 
 def markdown_to_json(text):
-    pattern = f"""Task:\s*(.*?)\nAssigned To:\s*(.*?)\nReason:\s*(.*?)(?=\nTask:|\Z)"""
+    pattern = r"""Task:\s*(.*?)\nAssigned To:\s*(.*?)\nReason:\s*(.*?)(?=\nTask:|\Z)"""
 
     matches = re.findall(pattern, text, re.DOTALL)
 

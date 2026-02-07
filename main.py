@@ -205,7 +205,7 @@ async def get_team_members(project_id: UUID):
             detail=f"Error: {str(e)}"
         )
 
-
+#RENDERING TEAM MEMBER DETAILS ON THE MANAGE TEAM PAGE
 @app.get(
     "/manage-team/{project_id}",
 )
